@@ -29,10 +29,10 @@ const ArticleTemplate = ({ data }) => {
             )}
           </div>
         </header>
-        <div
-          className="article-body"
-          dangerouslySetInnerHTML={{ __html: post.html }}
-        />
+        <div className="article-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <footer className="article-footer">
+          <a href="/#thoughts">← Back to Thoughts</a>
+        </footer>
       </article>
     </Layout>
   )

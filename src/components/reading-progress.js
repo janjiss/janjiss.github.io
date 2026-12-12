@@ -7,13 +7,16 @@ const ReadingProgress = () => {
     const updateProgress = () => {
       const scrollTop = window.scrollY
       const docHeight = document.documentElement.scrollHeight - window.innerHeight
-      if (docHeight > 0) {
-        setWidth((scrollTop / docHeight) * 100)
-      }
+      setWidth(docHeight > 0 ? Math.max(0, Math.min(100, (scrollTop / docHeight) * 100)) : 0)
     }
 
+    updateProgress()
+    window.addEventListener("resize", updateProgress)
     window.addEventListener("scroll", updateProgress, { passive: true })
-    return () => window.removeEventListener("scroll", updateProgress)
+    return () => {
+      window.removeEventListener("scroll", updateProgress)
+      window.removeEventListener("resize", updateProgress)
+    }
   }, [])
 
   return <div className="reading-progress" style={{ width: `${width}%` }} />

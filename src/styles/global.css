@@ -1,145 +1,99 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+@font-face {
+  font-family: Geist;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Geist;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
 
 :root {
-  --color-fg: #e2ded6;
-  --color-fg-bright: #f2eee6;
-  --color-fg-muted: #7a7568;
-  --color-bg: #08080d;
-  --color-bg-raised: #0e0e15;
-  --color-accent: #3dd68c;
-  --color-accent-glow: rgba(61, 214, 140, 0.2);
-  --color-accent-hover: #5ee8a5;
-  --color-border: #1c1c28;
-  --color-code-bg: #101018;
-  --font-heading: 'Syne', system-ui, sans-serif;
-  --font-body: 'Space Mono', 'SFMono-Regular', Consolas, monospace;
-  --font-mono: 'Space Mono', 'SFMono-Regular', Consolas, monospace;
-  --max-width: 44rem;
+  --ink: #1c1c1a;
+  --text: #494943;
+  --muted: #65655e;
+  --paper: #fcfbf7;
+  --line: #deddd5;
+  --soft: #f0efe9;
+  --accent: #fa5523;
+  --link: #b63810;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+  scroll-padding-top: 1.5rem;
 }
 
-*, *::before, *::after {
+:root[data-theme="dark"] {
+  --ink: #f7f5ea;
+  --text: #d0cfc5;
+  --muted: #b1b1a7;
+  --paper: #171815;
+  --line: #3c3d38;
+  --soft: #232420;
+  --accent: #ff7145;
+  --link: #ff865f;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
-html {
-  font-size: 17px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+body,
+h1,
+h2,
+h3,
+ul,
+p {
+  margin: 0;
 }
 
 body {
-  font-family: var(--font-body);
-  font-weight: 400;
-  color: var(--color-fg);
-  background: var(--color-bg);
-  line-height: 1.8;
-  position: relative;
-  animation: screenFlicker 8s ease-in-out infinite;
-}
-
-/* Scanline overlay */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.06) 2px,
-    rgba(0, 0, 0, 0.06) 4px
-  );
-}
-
-/* Dot grid background */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image: radial-gradient(
-    circle,
-    rgba(61, 214, 140, 0.035) 1px,
-    transparent 1px
-  );
-  background-size: 24px 24px;
-}
-
-/* CRT vignette */
-.crt-vignette {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9998;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 50%,
-    rgba(0, 0, 0, 0.35) 85%,
-    rgba(0, 0, 0, 0.65) 100%
-  );
+  font-family: Geist, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--color-accent);
+  color: inherit;
   text-decoration: none;
-  text-shadow: 0 0 8px var(--color-accent-glow);
-  transition: color 0.2s ease, text-shadow 0.2s ease;
 }
 
-a:hover {
-  color: var(--color-accent-hover);
-  text-shadow: 0 0 14px var(--color-accent-glow);
+a:hover,
+button:hover {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 4px;
 }
 
 ::selection {
-  background: rgba(61, 214, 140, 0.18);
-  color: var(--color-fg-bright);
+  color: #141412;
+  background: #ffbe9d;
 }
 
 img {
+  display: block;
   max-width: 100%;
   height: auto;
 }
 
-/* Reading progress bar */
-.reading-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  background: var(--color-accent);
-  box-shadow: 0 0 6px var(--color-accent-glow);
-  z-index: 10000;
-  width: 0%;
-  transition: width 0.1s linear;
-}
-
-@keyframes terminalIn {
-  0% {
-    opacity: 0;
-    transform: translateY(6px);
-    filter: brightness(1.8);
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
-  40% {
-    filter: brightness(1);
+  a,
+  button {
+    transition: color 160ms ease;
   }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-    filter: brightness(1);
-  }
-}
-
-@keyframes screenFlicker {
-  0%, 100% { opacity: 1; }
-  92% { opacity: 1; }
-  93% { opacity: 0.97; }
-  94% { opacity: 1; }
-  96% { opacity: 0.98; }
-  97% { opacity: 1; }
 }

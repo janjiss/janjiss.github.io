@@ -1,26 +1,16 @@
 import * as React from "react"
 import { Link } from "gatsby"
 import Layout from "../components/layout"
+import "../styles/article.css"
 
-const NotFoundPage = () => {
-  return (
-    <Layout>
-      <h1
-        style={{
-          fontFamily: "var(--font-serif)",
-          fontSize: "1.6rem",
-          fontWeight: 500,
-          marginBottom: "1rem",
-        }}
-      >
-        Page not found
-      </h1>
-      <p style={{ color: "var(--color-fg-muted)" }}>
-        Nothing here. <Link to="/">Go back home</Link>.
-      </p>
-    </Layout>
-  )
-}
+const NotFoundPage = () => (
+  <Layout>
+    <div className="article">
+      <h1 className="article-title">Page not found</h1>
+      <Link to="/">← Back to janis.wtf</Link>
+    </div>
+  </Layout>
+)
 
 export default NotFoundPage
 
