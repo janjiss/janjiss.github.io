@@ -4,7 +4,7 @@
 module.exports = {
   siteMetadata: {
     title: `janis.wtf`,
-    description: `I live in Kuldīga, Latvia. I like seeing what I can make with AI.`,
+    description: `I’m a software engineer in Kuldīga, Latvia. My side projects are where I see how far I can push AI.`,
     siteUrl: `https://janis.wtf`,
     author: {
       name: `Jānis Miezītis`,
