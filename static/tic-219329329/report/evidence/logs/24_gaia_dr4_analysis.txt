@@ -1,0 +1,32 @@
+=== 1. GAIA DR4 EPOCH RADIAL VELOCITIES (N=60) ===
+  N = 60, baseline = 5.21 yr (2456909.2..2458812.0 BJD)
+  Const: gamma = -0.730 +/- 0.548 km/s, chi2 = 63.93/59 (p = 0.3076, rv_uwe = 1.041)
+  Phased circular (TESS P): K = -0.553 +/- 0.947 km/s (dchi2 = 0.34)
+  Free-phase circular: A_cos = -0.084+/-0.743, K_sin = -0.560+/-0.949 km/s
+  Linear RV trend: dv/dt = +0.135 +/- 0.330 km/s/yr (+0.41 sigma)
+  K(1 Mjup) = 124.8 m/s (M*=1.104 Msun, i=84.3 deg)
+  Upper limits (Bayesian K>=0): 95% < 1.53 km/s (12.3 Mjup), 99.7% < 2.45 km/s (19.8 Mjup)
+  Conservative 3*sigma_K limit (no credit for K<0): < 2.84 km/s (23.0 Mjup)
+  Periodogram max dchi2 = 13.12 at P=3.0040 d (NOT significant)
+
+=== 2. GAIA DR4 RESIDUAL IMAGE & 0.403" COMPANION ===
+  Peak SNR = 230.5, segregation_mask pixels = 500
+  Companion position: dRA* = -69.6 mas, dDec = -396.7 mas
+  Separation = 402.7 mas (0.4027"), PA = 189.96 deg (mod 180 = 9.96 deg)
+  Projected separation at d = 561.3 pc: 226.0 AU
+  Flux in ResidualImage: r=12px 365.7 e-/s (q=0.00273, dG=6.41), segmask 406.8 e-/s
+
+=== 3. GAIA DR4 EPOCH ASTROMETRY (N=89 transits, 774 CCD obs) ===
+  6-param AGIS fit: chi2 = 1674.70/768 (red=2.181, cat=1674.98), transit RMS = 96.7 uas
+  3-param 1D-LSF physical binary (sep=402.7 mas): chi2 = 944.00/765 (dchi2=730.7!)
+    q = 0.00495 (dG = 5.76 mag), PA = 190.90 deg, LSF FWHM = 128.2 mas
+  Nonparametric odd harmonics k=3..13: chi2 = 909.55/756 (red=1.203, dchi2=765.2)
+    Residual transit RMS = 32.3 uas (median err = 30.5 uas)
+  Residual acceleration after removing 0.403" binary: a_ra=-0.0095+/-0.0073, a_dec=-0.0013+/-0.0082 mas/yr^2 (p=0.277)
+
+=== 4. GAIA DR4 MULTI-BAND EPOCH PHOTOMETRY (BP, G, RP) ===
+  BP: N=71, in-transit=7 | depth =   11626 +/- 1064 ppm (10.9 sig) | exp=9236 ppm (ratio=1.26+/-0.12)
+  G : N=96, in-transit=8 | depth =    9351 +/-  314 ppm (29.8 sig) | exp=9584 ppm (ratio=0.98+/-0.03)
+  RP: N=68, in-transit=6 | depth =    8938 +/- 1074 ppm ( 8.3 sig) | exp=9908 ppm (ratio=0.90+/-0.11)
+  11-yr ephemeris: Gaia O-C = -1.55 +/- 1.24 min (894 orbits earlier)
+  Refined P = 3.4815866 +/- 0.0000011 d

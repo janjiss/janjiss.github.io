@@ -61,6 +61,8 @@ export const query = graphql`
       }
       frontmatter {
         title
+        summary
+        cover
         date(formatString: "MMMM D, YYYY")
       }
     }
@@ -73,19 +75,22 @@ export const Head = ({ data }) => {
   const title = post.frontmatter.title
     ? `${post.frontmatter.title} · ${site.title}`
     : site.title
-  const description = post.excerpt || site.description
-  const url = `${site.siteUrl}${post.fields?.slug || ""}`
+  const description = post.frontmatter.summary || post.excerpt || site.description
+  const cover = post.frontmatter.cover
+  const url = `${site.siteUrl}${post.fields.slug.replace(/\/?$/, "/")}`
 
   return (
     <>
       <title>{title}</title>
+      <link rel="canonical" href={url} />
       <meta name="description" content={description} />
       <meta property="og:type" content="article" />
       <meta property="og:title" content={post.frontmatter.title || site.title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
       <meta property="og:site_name" content={site.title} />
-      <meta name="twitter:card" content="summary" />
+      {cover && <meta property="og:image" content={site.siteUrl + cover} />}
+      <meta name="twitter:card" content={cover ? "summary_large_image" : "summary"} />
       <meta name="twitter:title" content={post.frontmatter.title || site.title} />
       <meta name="twitter:description" content={description} />
     </>

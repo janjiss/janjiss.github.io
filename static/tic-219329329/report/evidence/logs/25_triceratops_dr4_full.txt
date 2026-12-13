@@ -1,0 +1,40 @@
+INFO: Query finished. [astroquery.utils.tap.core]
+Getting TessCut for sector 68
+Sector 68 raised exception. Ignoring for validation.
+Traceback (most recent call last):
+    col0 = cutout_hdu[1].header["1CRV4P"]
+    card = self._cards[self._cardindex(key)]
+    raise KeyError(f"Keyword {keyword!r} not found.")
+KeyError: "Keyword '1CRV4P' not found."
+
+Estimated missing stellar parameters for 42 of 65 stars from photometry. See the 'params_estimated' column of the .stars dataframe.
+run  1: FPP=0.00497 NFPP=0.0e+00 (89 s) | TP=0.8629  PTP=0.1317  STP=0.0046
+run  2: FPP=0.00054 NFPP=0.0e+00 (86 s) | TP=0.7801  PTP=0.2190
+run  3: FPP=0.01871 NFPP=0.0e+00 (83 s) | TP=0.8130  PTP=0.1678  STP=0.0184
+run  4: FPP=0.00854 NFPP=0.0e+00 (82 s) | TP=0.8823  PTP=0.1090  STP=0.0083
+run  5: FPP=0.00363 NFPP=0.0e+00 (84 s) | TP=0.8943  PTP=0.1018  STP=0.0030
+run  6: FPP=0.01966 NFPP=0.0e+00 (86 s) | TP=0.8882  PTP=0.0921  STP=0.0195
+mean scenario probabilities over runs:
+TP        0.85346
+PTP       0.13690
+STP       0.00898
+DTP       0.00029
+EBx2P     0.00023
+SEB       0.00013
+SEBx2P    0.00000
+EB        0.00000
+BTP       0.00000
+DEBx2P    0.00000
+BEB       0.00000
+DEB       0.00000
+BEBx2P    0.00000
+PEB       0.00000
+PEBx2P    0.00000
+diagnostics:
+  TEB      mean evidence factor = 0.0035
+  PEB      mean evidence factor = 3.44e-49
+  STP_BP   mean evidence factor = 0.588 ; mean pred BP/TESS=0.876 ; mean Teff_comp=5455 K
+  SEB      mean evidence factor = 0.0536
+  DEB      mean evidence factor = 0.0274
+  BEB      mean evidence factor = 0.0713
+median FPP = 0.00675 ; 16-84% = 0.00301 - 0.01890 ; mean = 0.00934 +/- 0.00735 ; NFPP = 0.0e+00

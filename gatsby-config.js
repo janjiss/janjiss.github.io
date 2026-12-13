@@ -40,7 +40,7 @@ module.exports = {
             serialize: ({ query: { site, allMarkdownRemark } }) =>
               allMarkdownRemark.nodes.map(node => ({
                 title: node.frontmatter.title,
-                description: node.excerpt,
+                description: node.frontmatter.summary || node.excerpt,
                 date: node.frontmatter.date,
                 url: site.siteMetadata.siteUrl + node.fields.slug,
                 guid: site.siteMetadata.siteUrl + node.fields.slug,
@@ -55,6 +55,7 @@ module.exports = {
                     }
                     frontmatter {
                       title
+                      summary
                       date
                     }
                   }

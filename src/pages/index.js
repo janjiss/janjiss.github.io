@@ -16,7 +16,7 @@ const projects = [
   },
   {
     name: "TIC 219329329.01",
-    url: "https://tic-219329329.janis.wtf/",
+    url: "/tic-219329329/",
     image: "/projects/transit.svg",
     alt: "TESS observations show a 0.97% dip in brightness lasting about two hours.",
     description:
@@ -73,7 +73,7 @@ function Project({ name, url, image, srcSet, alt, description }) {
         />
       </div>
       <h3>
-        {name} <Arrow external />
+        {name} <Arrow external={url.startsWith("https://")} />
       </h3>
       <p>{description}</p>
     </a>

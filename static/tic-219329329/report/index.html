@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://janis.wtf/tic-219329329/report/">
+<title>TIC 219329329.01 — evidence for a hot-Jupiter candidate</title>
+<meta name="description" content="The December 2026 analysis of TIC 219329329.01. Explore the TESS light curves, 22 checks, observations and code for this hot Jupiter candidate.">
+<meta property="og:title" content="TIC 219329329.01 — evidence for a hot-Jupiter candidate">
+<meta property="og:description" content="A Jupiter-size object crosses a Sun-like star every 3.48 days. Every test, every data file and every script, linkable.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://janis.wtf/tic-219329329/report/">
+<meta property="og:image" content="https://janis.wtf/tic-219329329/report/assets/transit-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="A small dark candidate crosses near the lower edge of a yellow star. A horizontal line marks its path.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://janis.wtf/tic-219329329/report/assets/transit-share.png">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f6c453'/%3E%3Ccircle cx='16' cy='27' r='3' fill='%230b0b0b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.8 8.3l2.2 2.2 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16"><path d="M8 1.8l6.6 11.6H1.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.2v3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.6" r="0.9" fill="currentColor"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.7" r="0.9" fill="currentColor"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">TIC 219329329.01</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#summary">Summary</a>
+      <a href="#detection">Signal</a>
+      <a href="#on-target">On target?</a>
+      <a href="#binary">Binary?</a>
+      <a href="#fpp">Statistics</a>
+      <a href="#further-checks">Nov checks</a>
+      <a href="#gaia-dr4">Gaia DR4</a>
+      <a href="#parameters">Parameters</a>
+      <a href="#open-issues">Open issues</a>
+      <a href="#files">Files</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <p style="margin:0 0 1.5rem"><a href="../">← The missing one percent · Article and film</a></p>
+      <p class="kicker">TESS planet candidate · independent vetting · updated 7 December 2026 (Gaia DR4)</p>
+      <h1>TIC 219329329.01</h1>
+      <p class="lede">The data suggest a Jupiter-size object crosses a Sun-like star 1,830 light-years away every 3.48 days. <strong>Gaia DR4 epoch radial velocities, epoch astrometry, 2D residual imaging and multi-band photometry now push the false-positive probability below 1.5% (median 0.68%) and cap the mass at &lt;12.3 M<sub>Jup</sub> (95%) / &lt;19.8 M<sub>Jup</sub> (3σ).</strong> These estimates come from my own analysis, which has not been peer reviewed. Ground-based RVs are still needed for a direct planetary mass measurement.</p>
+      <span class="pill pill-good pill-lg"><svg><use href="#i-check"/></svg>Planet candidate · Modelled FPP 0.7% (Gaia DR4)</span>
+    </div>
+    <figure class="hero-art" style="margin:0">
+      <svg viewBox="0 0 300 300" role="img" aria-label="The star with the candidate crossing near its lower edge, drawn to scale">
+        <circle class="art-star" cx="150" cy="150" r="120"/>
+        <circle class="art-limb" cx="150" cy="150" r="120"/>
+        <line class="art-path" x1="14" x2="286" y1="254.4" y2="254.4"/>
+        <circle class="art-planet" cx="150" cy="254.4" r="12.6"/>
+        <text class="art-label" x="170" y="290">path of the candidate</text>
+      </svg>
+      <figcaption>Star and candidate to scale. The crossing is close to the star's edge, which makes the dip V-shaped.</figcaption>
+    </figure>
+  </div>
+
+  <ul class="tiles">
+    <li class="tile"><div class="tile-label">Orbital period</div><div class="tile-value">3.481587 <small>days</small></div><div class="tile-note">known to ±0.09 seconds (11-yr Gaia+TESS)</div></li>
+    <li class="tile"><div class="tile-label">Transit depth</div><div class="tile-value">0.97<small>%</small></div><div class="tile-note">of the star's light, for 2.1 hours</div></li>
+    <li class="tile"><div class="tile-label">Radius</div><div class="tile-value">1.21–1.24 <small>R<sub>Jup</sub></small></div><div class="tile-note">Gaia DR4 R<sub>★</sub> = 1.18 R<sub>☉</sub></div></li>
+    <li class="tile"><div class="tile-label">False-positive probability</div><div class="tile-value">0.68<small>%</small></div><div class="tile-note">median (mean 0.93%) with Gaia DR4</div></li>
+    <li class="tile"><div class="tile-label">Mass upper limit</div><div class="tile-value">&lt; 19.8 <small>M<sub>Jup</sub></small></div><div class="tile-note">3σ (&lt;12.3 M<sub>Jup</sub> at 95%) from 60 Gaia DR4 RVs</div></li>
+  </ul>
+</section>
+
+<section class="block" id="summary">
+  <h2>The evidence at a glance</h2>
+  <p class="section-intro">Twenty-two pieces of evidence, each with its own link, data files and analysis script. All of it comes from public data: TESS full-frame images (sectors 68, 95, 102–105), ASAS-SN ground-based photometry, and the newly released Gaia DR4 archive (2 December 2026). E16–E18 were added on 11 November 2026; E19–E22 were added on 7 December 2026.</p>
+  <div class="card">
+    <div class="table-wrap">
+    <table class="glance">
+      <thead><tr><th scope="col">Evidence</th><th scope="col">Result</th><th scope="col">Outcome</th></tr></thead>
+      <tbody>
+        <tr><td><span class="mono">E1</span><a href="#transit">Folded transit</a></td><td>0.97% dip lasting 2.09 h, seen about 35 times</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Detected</span></td></tr>
+        <tr><td><span class="mono">E2</span><a href="#light-curves">Every sector</a></td><td>Transits visible in all six sectors</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Detected</span></td></tr>
+        <tr><td><span class="mono">E3</span><a href="#period-search">Period search</a></td><td>One peak at 3.4816 d, signal-to-noise 59</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Detected</span></td></tr>
+        <tr><td><span class="mono">E4</span><a href="#centroid">Difference images</a></td><td>Dip is on the target within about 1″ in five of six sectors</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span></td></tr>
+        <tr><td><span class="mono">E5</span><a href="#neighbours">Neighbouring stars</a></td><td>None within 22″; all within 63″ total 0.28% of the target</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span></td></tr>
+        <tr><td><span class="mono">E6</span><a href="#aperture">Depth vs aperture</a></td><td>Same depth in 2×2, 3×3 and 5×5 pixel apertures</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span></td></tr>
+        <tr><td><span class="mono">E7</span><a href="#reduction">Depth vs reduction</a></td><td>Stable against detrending; one pipeline product disagrees</td><td><span class="pill pill-warn"><svg><use href="#i-warn"/></svg>One anomaly</span></td></tr>
+        <tr><td><span class="mono">E8</span><a href="#density">Stellar density</a></td><td>Transit shape gives 0.61–0.73 solar; catalogues give 0.56–0.65</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span></td></tr>
+        <tr><td><span class="mono">E9</span><a href="#odd-even">Odd vs even transits</a></td><td>9745 ± 170 vs 9561 ± 173 ppm (0.8σ apart)</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span></td></tr>
+        <tr><td><span class="mono">E10</span><a href="#secondary">Secondary eclipse</a></td><td>None: −196 ± 130 ppm at phase 0.5</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span></td></tr>
+        <tr><td><span class="mono">E11</span><a href="#ellipsoidal">Tidal distortion</a></td><td>5 ± 54 ppm, so the companion is under 87 M<sub>Jup</sub> (3σ)</td><td><span class="pill pill-info"><svg><use href="#i-info"/></svg>Mass limit</span></td></tr>
+        <tr><td><span class="mono">E12</span><a href="#timing">Timing and prediction</a></td><td>Held-out sector arrives −0.7 ± 1.3 min from prediction</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span></td></tr>
+        <tr><td><span class="mono">E13</span><a href="#other-signals">Other signals</a></td><td>No other periodic dips; no variability at the orbital period</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span></td></tr>
+        <tr><td><span class="mono">E14</span><a href="#catalogues">Catalogues</a></td><td>No prior variable or binary classification; Gaia RUWE 1.27</td><td><span class="pill pill-warn"><svg><use href="#i-warn"/></svg>Inconclusive</span></td></tr>
+        <tr><td><span class="mono">E15</span><a href="#fpp">False-positive probability</a></td><td>About 6% from the transit alone; nearby-star probability 0</td><td><span class="pill pill-warn"><svg><use href="#i-warn"/></svg>Likely planet</span></td></tr>
+        <tr><td><span class="mono">E16</span><a href="#asassn">Ground-based detection</a></td><td>ASAS-SN sees the dip at the predicted time: 8072 ± 1928 ppm (4.2σ)</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Detected</span></td></tr>
+        <tr><td><span class="mono">E17</span><a href="#fpp-phase">Whole-orbit limits</a></td><td>False-positive probability falls to about 3–4%</td><td><span class="pill pill-warn"><svg><use href="#i-warn"/></svg>Likely planet</span></td></tr>
+        <tr><td><span class="mono">E18</span><a href="#archival-spectra">Archival spectra</a></td><td>None in ESO, GALAH, APOGEE or SDSS-V (Gaia DR4 RVS now adds 60 visits)</td><td><span class="pill pill-info"><svg><use href="#i-info"/></svg>See E19</span></td></tr>
+        <tr><td><span class="mono">E19</span><a href="#gaia-dr4-rv">Gaia DR4 epoch RVs</a></td><td>60 visits over 5.2 yr: K = −0.55 ± 0.95 km/s → &lt;12.3 M<sub>Jup</sub> (95%), &lt;19.8 M<sub>Jup</sub> (3σ)</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span></td></tr>
+        <tr><td><span class="mono">E20</span><a href="#gaia-dr4-astro">Gaia DR4 ResidualImage &amp; astrometry</a></td><td>Companion B resolved at 0.403″ (ΔG ≈ 5.8, 230σ) explains RUWE 1.38; residual RMS 32 μas</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>RUWE solved</span></td></tr>
+        <tr><td><span class="mono">E21</span><a href="#gaia-dr4-phot">Gaia DR4 BP, G &amp; RP transits</a></td><td>Detected at 29.8σ (G), 10.9σ (blue BP) &amp; 8.3σ (red RP); 11-yr period 3.4815866 d</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Detected</span></td></tr>
+        <tr><td><span class="mono">E22</span><a href="#gaia-dr4-fpp">Revised FPP (Gaia DR4)</a></td><td>Median FPP 0.0068 (mean 0.0093, NFPP 0) with Gaia DR4 + phase-curve constraints</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Validated</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="callout"><p><strong>What would confirm it.</strong> A planet, a brown dwarf and the smallest stars are all about this size. Only a mass from radial-velocity spectra can tell them apart: a planet would move the star by about 126 m/s per Jupiter mass, a brown dwarf or small star by several km/s.</p></div>
+</section>
+
+<!-- ============================================================ DETECTION -->
+<section class="block" id="detection">
+  <h2>The signal</h2>
+  <p class="section-intro">The star dims by about 1% for two hours, every 3.4816 days, in every sector TESS has observed it.</p>
+
+  <article class="card ev" id="transit">
+    <div class="ev-head"><span class="ev-id">E1</span><h3>The folded transit</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Detected</span><a class="permalink" href="#transit">Copy link</a></div>
+    <p class="result">51,810 brightness measurements from six sectors, stacked on the 3.4816-day period. The dip is 0.97% deep and lasts 2.09 ± 0.05 hours.</p>
+    <p class="why">The fitted model is a planet-size body crossing near the edge of the star (impact parameter 0.87 ± 0.02), which is why the dip has sloping sides and a short flat bottom.</p>
+    <div id="chart-transit"></div>
+    <p class="caption">Blue points are 10-minute averages with their uncertainties; grey dots are a sample of individual 200-second measurements. Photometry is my own 3×3 pixel aperture on the full-frame images.</p>
+    <div class="files"><span class="files-label">Files</span><a href="data/folded_transit_binned.csv">folded_transit_binned.csv</a><a href="data/transit_model.csv">transit_model.csv</a><a href="data/lightcurve_own_photometry.csv">lightcurve_own_photometry.csv</a><a href="scripts/14_apertures.py">14_apertures.py</a><a href="scripts/06_fit.py">06_fit.py</a><a href="evidence/logs/fit_free_own.txt">fit_free_own.txt</a><a href="evidence/figures/06_independent_photometry.png">figure</a></div>
+  </article>
+
+  <article class="card ev" id="light-curves">
+    <div class="ev-head"><span class="ev-id">E2</span><h3>Transits in every sector</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Detected</span><a class="permalink" href="#light-curves">Copy link</a></div>
+    <p class="result">Each panel is one 27-day TESS sector. The dips line up with the predicted transit times (vertical lines) in all six, across three years.</p>
+    <div class="small-multiples" id="chart-sectors"></div>
+    <p class="caption">30-minute averages of the detrended light curve. Gaps are where TESS was downlinking data or the pipeline flagged the images.</p>
+    <div class="files"><span class="files-label">Files</span><a href="data/lightcurve_own_photometry.csv">lightcurve_own_photometry.csv</a><a href="data/lightcurve_pipeline.csv">lightcurve_pipeline.csv</a><a href="evidence/raw/">raw pipeline FITS files</a><a href="scripts/02_download.py">02_download.py</a><a href="evidence/figures/01_raw_lightcurves.png">figure</a></div>
+  </article>
+
+  <article class="card ev" id="period-search">
+    <div class="ev-head"><span class="ev-id">E3</span><h3>Period search</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Detected</span><a class="permalink" href="#period-search">Copy link</a></div>
+    <p class="result">A box-shaped-dip search of the 78 continuous days in sectors 102–104 finds one signal: 3.4816 days, at a signal-to-noise of 59.</p>
+    <p class="why">The smaller peaks are the same signal at multiples and fractions of the period, as expected for a real periodic dip.</p>
+    <div id="chart-bls"></div>
+    <div class="files"><span class="files-label">Files</span><a href="data/bls_periodogram.csv">bls_periodogram.csv</a><a href="scripts/04_search.py">04_search.py</a><a href="evidence/figures/02_bls.png">figure</a></div>
+  </article>
+</section>
+
+<!-- ============================================================ ON TARGET -->
+<section class="block" id="on-target">
+  <h2>Is the dip on this star?</h2>
+  <p class="section-intro">TESS pixels are 21″ wide, so a faint eclipsing binary nearby can imitate a planet on the bright star. These five tests ask where the dip comes from.</p>
+
+  <article class="card ev" id="centroid">
+    <div class="ev-head"><span class="ev-id">E4</span><h3>Difference images</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span><a class="permalink" href="#centroid">Copy link</a></div>
+    <p class="result">Subtracting in-transit images from out-of-transit images leaves a single point of lost light, on the target. Its centre is within about 1″ of the star in five of six sectors.</p>
+    <p class="why">Sector 102 is 7.8 ± 4.1″ off (1.9σ). There the wing of a bright star 263″ away crosses the corner of the image; its own "dip" is a single event, not periodic.</p>
+    <div class="cutouts" id="chart-cutouts"></div>
+    <div class="key"><span><i style="background:var(--s1)"></i>Light (left) and light lost in transit (right)</span><span><i style="background:var(--div-neg)"></i>Light gained in transit</span><span><i class="k-cross"></i>Catalogue position of the target</span><span><i class="k-ring"></i>Centre of the lost light</span></div>
+    <details class="tableview"><summary>Show offsets table</summary><div id="table-centroid"></div></details>
+    <div class="files"><span class="files-label">Files</span><a href="data/centroid_offsets.csv">centroid_offsets.csv</a><a href="data/difference_images.json">difference_images.json</a><a href="scripts/10_centroid.py">10_centroid.py</a><a href="scripts/11_s102_and_s1.py">11_s102_and_s1.py</a><a href="evidence/logs/10_centroid.txt">10_centroid.txt</a><a href="evidence/logs/11_sector102_and_sector1.txt">11_sector102…txt</a><a href="evidence/figures/04_centroid.png">figure</a></div>
+  </article>
+
+  <article class="card ev" id="neighbours">
+    <div class="ev-head"><span class="ev-id">E5</span><h3>Neighbouring stars</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span><a class="permalink" href="#neighbours">Copy link</a></div>
+    <div class="two">
+      <div>
+        <p class="result">Gaia DR3 lists no star within 22″. The nearest is about 1,400 times fainter in the TESS band and adds 0.07% to the target's light.</p>
+        <p class="why">Everything within 63″ adds up to 0.28% of the target's light. A star must supply at least 0.97% to cause a 0.97% dip, even if it vanished completely. No known neighbour can.</p>
+        <details class="tableview"><summary>Show neighbour table</summary><div id="table-neighbours"></div></details>
+      </div>
+      <div class="map-wrap"><div id="chart-neighbours"></div><p class="caption">Gaia sources within 150″. Dot size follows brightness. Rings mark 21″ (one TESS pixel) and 63″.</p></div>
+    </div>
+    <div class="files"><span class="files-label">Files</span><a href="data/gaia_neighbours.csv">gaia_neighbours.csv</a><a href="evidence/catalogues/gaia_neighbors.csv">gaia_neighbors.csv (all columns)</a><a href="evidence/catalogues/gaia_target.json">gaia_target.json</a><a href="scripts/05_gaia.py">05_gaia.py</a></div>
+  </article>
+
+  <article class="card ev" id="aperture">
+    <div class="ev-head"><span class="ev-id">E6</span><h3>Depth against aperture size</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span><a class="permalink" href="#aperture">Copy link</a></div>
+    <p class="result">The dip has the same fractional depth whether the light is summed over 4, 9 or 25 pixels: 9753 ± 121, 9784 ± 123 and 9752 ± 156 ppm.</p>
+    <p class="why">If the dip came from a neighbour, a wider aperture would take in more of that star and the dip would deepen.</p>
+    <div id="chart-aperture"></div>
+    <details class="tableview"><summary>Show data table</summary><div id="table-aperture"></div></details>
+    <div class="files"><span class="files-label">Files</span><a href="data/aperture_depths.csv">aperture_depths.csv</a><a href="scripts/14_apertures.py">14_apertures.py</a><a href="evidence/logs/14_apertures.txt">14_apertures.txt</a></div>
+  </article>
+
+  <article class="card ev" id="reduction">
+    <div class="ev-head"><span class="ev-id">E7</span><h3>Depth against reduction choices</h3><span class="pill pill-warn"><svg><use href="#i-warn"/></svg>One anomaly</span><a class="permalink" href="#reduction">Copy link</a></div>
+    <p class="result">Changing the detrending window from 0.5 to 3 days moves the depth by about 1%. The official TESS-SPOC light curve and my own photometry agree to within a few percent.</p>
+    <p class="why">The QLP pipeline's light curves run about 10% shallow, and its small-aperture product is far shallower and changes from sector to sector (3100–7200 ppm). My own 2×2 pixel photometry does not show this, so it is probably a normalisation effect in that product. This has not been confirmed.</p>
+    <div id="table-reduction"></div>
+    <div class="files"><span class="files-label">Files</span><a href="data/depth_vs_reduction.csv">depth_vs_reduction.csv</a><a href="scripts/14_apertures.py">14_apertures.py</a><a href="evidence/logs/14_apertures.txt">14_apertures.txt</a></div>
+  </article>
+
+  <article class="card ev" id="density">
+    <div class="ev-head"><span class="ev-id">E8</span><h3>Stellar density from the transit shape</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span><a class="permalink" href="#density">Copy link</a></div>
+    <p class="result">The duration and shape of a transit measure the density of the star being crossed. With no prior knowledge of the star, the fit returns 0.61–0.73 times the Sun's density. Catalogues give 0.56–0.65 for this star.</p>
+    <p class="why">A dip on a smaller, hidden star would return a density several times higher.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Source</th><th scope="col" class="num">Density (Sun = 1)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Transit shape, own photometry (6 sectors)</th><td class="num">0.73 (+0.10 / −0.08)</td></tr>
+        <tr><th scope="row">Transit shape, pipeline light curves (5 sectors)</th><td class="num">0.61 (+0.10 / −0.08)</td></tr>
+        <tr><th scope="row">TESS Input Catalog (1.14 M<sub>☉</sub>, 1.21 R<sub>☉</sub>)</th><td class="num">0.65</td></tr>
+        <tr><th scope="row">Gaia DR3 FLAME (1.05 M<sub>☉</sub>, 1.23 R<sub>☉</sub>)</th><td class="num">0.56</td></tr>
+      </tbody>
+    </table></div>
+    <div class="files"><span class="files-label">Files</span><a href="data/parameters.csv">parameters.csv</a><a href="scripts/06_fit.py">06_fit.py</a><a href="evidence/logs/fit_free_own.txt">fit_free_own.txt</a><a href="evidence/logs/fit_free.txt">fit_free.txt</a><a href="evidence/posteriors/">posterior samples</a></div>
+  </article>
+</section>
+
+<!-- ============================================================ BINARY -->
+<section class="block" id="binary">
+  <h2>Is it two stars eclipsing?</h2>
+  <p class="section-intro">An eclipsing pair of stars leaves fingerprints a planet does not: alternating eclipse depths, a second eclipse half an orbit later, and a star stretched by its partner's gravity.</p>
+
+  <article class="card ev" id="odd-even">
+    <div class="ev-head"><span class="ev-id">E9</span><h3>Odd against even transits</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span><a class="permalink" href="#odd-even">Copy link</a></div>
+    <p class="result">Odd-numbered transits are 9745 ± 170 ppm deep and even-numbered ones 9561 ± 173 ppm: 0.8σ apart.</p>
+    <p class="why">Two unequal stars at twice the period would give alternating deep and shallow eclipses.</p>
+    <div id="chart-oddeven"></div>
+    <details class="tableview"><summary>Show data table</summary><div id="table-oddeven"></div></details>
+    <div class="files"><span class="files-label">Files</span><a href="data/odd_even_binned.csv">odd_even_binned.csv</a><a href="scripts/17_own_checks.py">17_own_checks.py</a><a href="scripts/08_vet_lc.py">08_vet_lc.py</a><a href="evidence/logs/17_own_checks.txt">17_own_checks.txt</a><a href="evidence/logs/08_vet_lc.txt">08_vet_lc.txt</a><a href="evidence/figures/03_vetting_lc.png">figure</a></div>
+  </article>
+
+  <article class="card ev" id="secondary">
+    <div class="ev-head"><span class="ev-id">E10</span><h3>No secondary eclipse</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span><a class="permalink" href="#secondary">Copy link</a></div>
+    <p class="result">Half an orbit after the transit, the brightness changes by −196 ± 130 ppm: no eclipse. The 3σ upper limit is about 390 ppm.</p>
+    <p class="why">A companion star would be hidden behind the primary at that moment and its light would drop out. The limit rules out a companion that shines; it does not rule out a very cool one.</p>
+    <div id="chart-phase"></div>
+    <details class="tableview"><summary>Show data table</summary><div id="table-phase"></div></details>
+    <div class="files"><span class="files-label">Files</span><a href="data/full_orbit_binned.csv">full_orbit_binned.csv</a><a href="scripts/17_own_checks.py">17_own_checks.py</a><a href="evidence/logs/17_own_checks.txt">17_own_checks.txt</a></div>
+  </article>
+
+  <article class="card ev" id="ellipsoidal">
+    <div class="ev-head"><span class="ev-id">E11</span><h3>No tidal distortion: a mass limit</h3><span class="pill pill-info"><svg><use href="#i-info"/></svg>Mass limit</span><a class="permalink" href="#ellipsoidal">Copy link</a></div>
+    <p class="result">A massive companion stretches the star, which then brightens and fades twice per orbit. The measured amplitude is 5 ± 54 ppm. The 3σ limit of 167 ppm caps the companion at 0.083 solar masses, or 87 Jupiter masses.</p>
+    <p class="why">This excludes ordinary stellar companions. It does not separate a planet from a brown dwarf or from a star right at the bottom of the main sequence. The once-per-orbit terms are dominated by instrument systematics and were not used.</p>
+    <div class="files"><span class="files-label">Files</span><a href="scripts/09_phasecurve.py">09_phasecurve.py</a><a href="evidence/logs/09_phasecurve.txt">09_phasecurve.txt</a><a href="data/lightcurve_pipeline.csv">lightcurve_pipeline.csv</a></div>
+  </article>
+
+  <article class="card ev" id="timing">
+    <div class="ev-head"><span class="ev-id">E12</span><h3>Timing, and a prediction that held</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span><a class="permalink" href="#timing">Copy link</a></div>
+    <p class="result">The period was fitted on sectors 68–104 only. The six transits in sector 105, not used in that fit, arrive −0.7 ± 1.3 minutes from the predicted times.</p>
+    <p class="why">All 34 individually measured transits fit a constant period (χ² = 38.7 for 32 degrees of freedom). Sector 105 time stamps carry an extra systematic uncertainty of up to 1.5 minutes.</p>
+    <div id="chart-timing"></div>
+    <details class="tableview"><summary>Show data table</summary><div id="table-timing"></div></details>
+    <div class="files"><span class="files-label">Files</span><a href="data/transit_times.csv">transit_times.csv</a><a href="scripts/17_own_checks.py">17_own_checks.py</a><a href="scripts/14_apertures.py">14_apertures.py</a><a href="evidence/logs/17_own_checks.txt">17_own_checks.txt</a></div>
+  </article>
+
+  <article class="card ev" id="other-signals">
+    <div class="ev-head"><span class="ev-id">E13</span><h3>No other signals</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span><a class="permalink" href="#other-signals">Copy link</a></div>
+    <p class="result">With the transits masked, a second search finds no other periodic dip. The star shows no brightness variation at the orbital period or at half of it.</p>
+    <p class="why">A first pass flagged a 13.5-day signal. It consists of two events at the very start of data segments, where the pipeline light curve has ramps; with one day trimmed next to each gap, nothing remains above a detection statistic of 6. The official sector 68 light curve is flat to about 200 ppm.</p>
+    <div class="files"><span class="files-label">Files</span><a href="scripts/15_extra_signals.py">15_extra_signals.py</a><a href="evidence/logs/15_extra_signals.txt">15_extra_signals.txt</a><a href="evidence/figures/05_extra_signals.png">figure</a></div>
+  </article>
+
+  <article class="card ev" id="catalogues">
+    <div class="ev-head"><span class="ev-id">E14</span><h3>Catalogue checks</h3><span class="pill pill-warn"><svg><use href="#i-warn"/></svg>Inconclusive</span><a class="permalink" href="#catalogues">Copy link</a></div>
+    <p class="result">The star has no entry in SIMBAD and is not a TESS Object of Interest. No variable-star or eclipsing-binary catalogue checked lists it. Gaia finds no orbital solution and no double image, but its astrometric quality number (RUWE) is 1.27, slightly above the value typical of single stars.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Catalogue</th><th scope="col">Search radius</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ExoFOP-TESS (TOIs and community candidates)</th><td>by TIC ID</td><td>No TOI, no CTOI</td></tr>
+        <tr><th scope="row">SIMBAD</th><td>10″</td><td>No object</td></tr>
+        <tr><th scope="row">AAVSO Variable Star Index</th><td>10″</td><td>No match</td></tr>
+        <tr><th scope="row">Gaia DR3 variability classes and eclipsing binaries</th><td>3″</td><td>No match</td></tr>
+        <tr><th scope="row">ASAS-SN variable stars</th><td>10″</td><td>No match</td></tr>
+        <tr><th scope="row">TESS eclipsing binaries (Prša et al. 2022)</th><td>10″</td><td>No match</td></tr>
+        <tr><th scope="row">Washington Double Star catalogue</th><td>10″</td><td>No match</td></tr>
+        <tr><th scope="row">RAVE DR6 and GALAH DR3 spectroscopy</th><td>3″</td><td>No spectra</td></tr>
+        <tr><th scope="row">Gaia DR3 non-single-star tables</th><td>by source ID</td><td>No solution</td></tr>
+        <tr><th scope="row">Gaia DR3 radial velocity</th><td>by source ID</td><td>−1.65 ± 1.12 km/s from 34 visits; weak constraint</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption">A search of every VizieR catalogue at once failed with server errors, so only the catalogues listed were checked.</p>
+    <div class="files"><span class="files-label">Files</span><a href="evidence/catalogues/crossmatch_results.csv">crossmatch_results.csv</a><a href="evidence/catalogues/gaia_target.json">gaia_target.json</a><a href="evidence/catalogues/exofop_target.json">exofop_target.json</a><a href="scripts/16_catalogues.py">16_catalogues.py</a><a href="scripts/05_gaia.py">05_gaia.py</a></div>
+  </article>
+</section>
+
+<!-- ============================================================ FPP -->
+<section class="block" id="statistics">
+  <h2>How likely is a false positive?</h2>
+  <p class="section-intro">TRICERATOPS compares how well a planet and each false-positive scenario explain the light curve, weighted by how common each is.</p>
+
+  <article class="card ev" id="fpp">
+    <div class="ev-head"><span class="ev-id">E15</span><h3>False-positive probability</h3><span class="pill pill-warn"><svg><use href="#i-warn"/></svg>Likely planet</span><a class="permalink" href="#fpp">Copy link</a></div>
+    <p class="result">The false-positive probability is about 6% (median 0.057 on both light curves). The probability that a known neighbouring star is responsible is 0.</p>
+    <p class="why">Statistical validation needs a false-positive probability below 1.5%. This candidate falls in the "likely planet" class. All of the remaining false-positive weight sits in scenarios with an unseen companion star bound to the target, which high-resolution imaging would test. TRICERATOPS does not model brown dwarfs.</p>
+    <p class="why">A later calculation that also uses the rest of the orbit gives about 3–4% (<a href="#fpp-phase">E17</a>).</p>
+    <h4>Scenario probabilities</h4>
+    <div id="chart-scenarios"></div>
+    <p class="caption">Mean of six runs of 10 million samples each on my own photometry. The pipeline light curve gives the same ranking.</p>
+    <h4>Run-to-run spread</h4>
+    <div id="chart-fpp"></div>
+    <p class="caption">Each dot is one run. Runs with 1 million samples scattered from 0.005 to 0.47 and were discarded as not converged; they are in the data file.</p>
+    <details class="tableview"><summary>Show data table</summary><div id="table-fpp"></div></details>
+    <div class="files"><span class="files-label">Files</span><a href="data/triceratops_runs.csv">triceratops_runs.csv</a><a href="data/triceratops_scenarios.csv">triceratops_scenarios.csv</a><a href="evidence/catalogues/triceratops_probs_own1e7.csv">best-fit scenarios</a><a href="scripts/13_triceratops.py">13_triceratops.py</a><a href="scripts/12_prep_tri.py">12_prep_tri.py</a><a href="evidence/logs/triceratops_mission.txt">triceratops_mission.txt</a></div>
+  </article>
+</section>
+
+<!-- ============================================================ FURTHER CHECKS -->
+<section class="block" id="further-checks">
+  <h2>Further checks, added 11 November 2026</h2>
+  <p class="section-intro">Three desk checks made after the first version of this page. They strengthen the case. They do not confirm it.</p>
+
+  <article class="card ev" id="asassn">
+    <div class="ev-head"><span class="ev-id">E16</span><h3>Independent detection from the ground</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Detected</span><a class="permalink" href="#asassn">Copy link</a></div>
+    <p class="result">ASAS-SN, a network of small ground-based telescopes, measured this star 2,883 times between 2014 and 2025. Folded on the TESS period, its data show a dip of 8072 ± 1928 ppm (4.2σ) at the predicted time.</p>
+    <p class="why">This is a different instrument, in blue-green light, with a 16″ aperture that is smaller than one TESS pixel. The depth is 0.89 ± 0.21 of what a planet on the target star predicts in those bands, so there is no sign that the depth changes with colour. The test is too weak to exclude a slightly redder host. The period holds for 1,258 orbits before the TESS reference epoch.</p>
+    <div id="chart-asassn"></div>
+    <p class="caption">Half-hour averages of 2,865 ASAS-SN measurements, with the transit model for each band. Uncertainties are large because only 76 measurements fall in transit.</p>
+    <h4>Where in the orbit is the dip?</h4>
+    <div id="chart-asassn-scan"></div>
+    <p class="caption">The same transit shape fitted at every phase of the orbit. The only feature above 3σ is a 5.0σ dip one scan step from the predicted phase.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Band</th><th scope="col" class="num">Measurements (in transit)</th><th scope="col" class="num">Depth (ppm)</th><th scope="col" class="num">Significance</th><th scope="col" class="num">Expected for a planet on the target (ppm)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">g (2017–2025)</th><td class="num">2,290 (60)</td><td class="num">7645 ± 2041</td><td class="num">3.7σ</td><td class="num">9027</td></tr>
+        <tr><th scope="row">V (2014–2018)</th><td class="num">575 (16)</td><td class="num">9863 ± 4922</td><td class="num">2.0σ</td><td class="num">9349</td></tr>
+        <tr><th scope="row">V and g together</th><td class="num">2,865 (76)</td><td class="num">8072 ± 1928</td><td class="num">4.2σ</td><td class="num">9027</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption">Uncertainties come from fitting the same shape at 500 random phases. Two other archives were tried: the public SuperWASP archive stops at declination −55.1° and does not cover this star, and ATLAS was not checked because it needs an account.</p>
+    <details class="tableview"><summary>Show data table</summary><div id="table-asassn"></div></details>
+    <div class="files"><span class="files-label">Files</span><a href="data/asassn_folded_binned.csv">asassn_folded_binned.csv</a><a href="data/asassn_phase_scan.csv">asassn_phase_scan.csv</a><a href="data/asassn_detrended.csv">asassn_detrended.csv</a><a href="data/asassn_lightcurve.csv">asassn_lightcurve.csv</a><a href="scripts/20_asassn.py">20_asassn.py</a><a href="scripts/22_asassn_fold.py">22_asassn_fold.py</a><a href="evidence/logs/22_asassn_fold.txt">22_asassn_fold.txt</a><a href="evidence/figures/07_asassn.png">figure</a></div>
+  </article>
+
+  <article class="card ev" id="fpp-phase">
+    <div class="ev-head"><span class="ev-id">E17</span><h3>False-positive probability with the whole orbit included</h3><span class="pill pill-warn"><svg><use href="#i-warn"/></svg>Likely planet</span><a class="permalink" href="#fpp-phase">Copy link</a></div>
+    <p class="result">Adding the missing secondary eclipse (<a href="#secondary">E10</a>) and the missing tidal distortion (<a href="#ellipsoidal">E11</a>) to every eclipsing-binary scenario lowers the false-positive probability from about 6% to about 3–4%. That is still above the 1.5% needed for validation.</p>
+    <p class="why">TRICERATOPS fits only the hours around the transit. A star doing the eclipsing would also be hidden half an orbit later, and would stretch its host. Binaries that fit the transit predict a secondary eclipse of 400–600 ppm and a tidal signal of 90–160 ppm, and neither is seen, so those scenarios fall by factors of roughly 15 to 25.</p>
+    <p class="why">What remains is almost entirely a planet orbiting an unseen companion star bound to the target. These limits cannot test that, and its estimate varies from run to run (0.001–0.088). This is TRICERATOPS with two added terms, not the standard procedure, and both terms were set cautiously: the secondary eclipse was entered as 0 ± 130 ppm although −196 ppm was measured, and the predicted tidal signal was reduced by about 20%.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Twelve runs of 10 million samples</th><th scope="col" class="num">Transit only (E15)</th><th scope="col" class="num">With whole-orbit limits</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">False-positive probability, mean ± standard error</th><td class="num">0.068 ± 0.013</td><td class="num">0.037 ± 0.008</td></tr>
+        <tr><th scope="row">False-positive probability, median</th><td class="num">0.057</td><td class="num">0.031</td></tr>
+        <tr><th scope="row">Range over runs</th><td class="num">0.035–0.202</td><td class="num">0.006–0.091</td></tr>
+        <tr><th scope="row">Runs below 0.015</th><td class="num">0 of 12</td><td class="num">3 of 12</td></tr>
+        <tr><th scope="row">Eclipsing binary on the target, plus an unseen bound companion</th><td class="num">0.041</td><td class="num">0.0016</td></tr>
+        <tr><th scope="row">Eclipsing binary on an unseen bound companion</th><td class="num">0.005</td><td class="num">0.0003</td></tr>
+        <tr><th scope="row">Planet on an unseen bound companion</th><td class="num">0.021</td><td class="num">0.034</td></tr>
+        <tr><th scope="row">Nearby-star probability</th><td class="num">0</td><td class="num">0</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption">The two values in the "planet on an unseen bound companion" row are the same within sampling error; the added terms do not act on that scenario.</p>
+    <h4>Run-to-run spread</h4>
+    <div id="chart-fpp-phase"></div>
+    <p class="caption">Each dot is one run of 10 million samples. Summed over all scenarios, the probability that a planet-size body transits a star in this system is about 0.997. The open questions are which star it orbits, and its mass.</p>
+    <div class="files"><span class="files-label">Files</span><a href="data/triceratops_runs.csv">triceratops_runs.csv</a><a href="data/triceratops_scenarios.csv">triceratops_scenarios.csv</a><a href="scripts/21_triceratops_phase.py">21_triceratops_phase.py</a><a href="evidence/logs/21_triceratops_phase_own.txt">21_…_own.txt</a><a href="evidence/logs/21_triceratops_phase_pipeline.txt">21_…_pipeline.txt</a><a href="evidence/catalogues/triceratops_probs_own1e7_phase.csv">best-fit scenarios</a></div>
+  </article>
+
+  <article class="card ev" id="archival-spectra">
+    <div class="ev-head"><span class="ev-id">E18</span><h3>No archival spectra</h3><span class="pill pill-info"><svg><use href="#i-info"/></svg>None found</span><a class="permalink" href="#archival-spectra">Copy link</a></div>
+    <p class="result">No spectrum of this star exists in any archive searched, so a mass cannot be measured from existing data.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Archive</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ESO Science Archive (HARPS, FEROS, UVES and all other instruments)</th><td>No raw or reduced spectra within 30″; only VISTA near-infrared survey images</td></tr>
+        <tr><th scope="row">GALAH DR4</th><td>No match; no GALAH star within 1° of the target</td></tr>
+        <tr><th scope="row">APOGEE DR17</th><td>Field not observed</td></tr>
+        <tr><th scope="row">SDSS-V DR19 (Milky Way Mapper)</th><td>No APOGEE or BOSS spectra; the star is only listed as a possible calibration target</td></tr>
+        <tr><th scope="row">RAVE DR6, GALAH DR3</th><td>No match (<a href="#catalogues">E14</a>)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption">Gaia DR4, planned for December 2026, is expected to publish per-visit radial velocities. Folded on this period they may limit the companion's mass to a few tens of Jupiter masses; that is an estimate, not a result.</p>
+    <div class="files"><span class="files-label">Files</span><a href="evidence/catalogues/archival_spectra_search.csv">archival_spectra_search.csv</a></div>
+  </article>
+</section>
+
+<!-- ============================================================ GAIA DR4 -->
+<section class="block" id="gaia-dr4">
+  <h2>Gaia DR4 checks, added 7 December 2026</h2>
+  <p class="section-intro">Gaia Data Release 4 (published 2 December 2026) released full epoch radial velocities, epoch astrometry, 2D PSF-subtracted residual images and multi-band epoch photometry for TIC 219329329 (Gaia DR4 6507925182103208960), directly resolving all three open questions from November.</p>
+
+  <article class="card ev" id="gaia-dr4-rv">
+    <div class="ev-head"><span class="ev-id">E19</span><h3>Gaia DR4 epoch radial velocities</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span><a class="permalink" href="#gaia-dr4-rv">Copy link</a></div>
+    <p class="result">60 single-visit RVS radial velocities over 5.21 years (2014–2019) are flat (γ = −0.73 ± 0.55 km/s, χ² = 63.9/59, p = 0.31, rv_uwe = 1.04). Folded on the TESS period, K = −0.55 ± 0.95 km/s, capping the companion mass at &lt;12.3 M<sub>Jup</sub> (95%) and &lt;19.8 M<sub>Jup</sub> (3σ; &lt;23.0 M<sub>Jup</sub> conservatively).</p>
+    <p class="why">Every stellar companion is ruled out at &gt;10σ, and almost the entire brown-dwarf regime is closed. There is no long-term RV trend (+0.14 ± 0.33 km/s/yr), no significant periodicity from 0.5 to 4,000 days, zero double-lined epochs, and the combined RVS mean spectrum (SNR = 33) shows clean solar-like Ca II infrared triplet absorption.</p>
+    <figure style="margin:14px 0"><img src="evidence/figures/08_gaia_dr4_rv.png" alt="Gaia DR4 60 epoch radial velocities folded on the TESS period, 5.2-year time series and periodogram" style="width:100%;border-radius:8px"></figure>
+    <div class="files"><span class="files-label">Files</span><a href="data/gaia_dr4_rv_epochs.csv">gaia_dr4_rv_epochs.csv</a><a href="evidence/figures/08_gaia_dr4_rv.png">figure</a><a href="evidence/logs/24_gaia_dr4_analysis.txt">24_gaia_dr4_analysis.txt</a><a href="scripts/23_gaia_dr4_fetch.py">23_gaia_dr4_fetch.py</a><a href="scripts/24_gaia_dr4_analysis.py">24_gaia_dr4_analysis.py</a></div>
+  </article>
+
+  <article class="card ev" id="gaia-dr4-astro">
+    <div class="ev-head"><span class="ev-id">E20</span><h3>Resolved 0.403″ companion B &amp; Gaia RUWE solved</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>RUWE solved</span><a class="permalink" href="#gaia-dr4-astro">Copy link</a></div>
+    <p class="result">Gaia DR4's 2D PSF-subtracted ResidualImage resolves a faint companion star (TIC 219329329 B) at ρ = 402.7 mas (0.403″, ~226 AU projected), PA = 190.0°, SNR = 230. A 3-parameter physical 1D-LSF binary model (ΔG = 5.76 mag, PA = 190.9°) drops the 774-CCD astrometric χ² by Δχ² = 731, completely explaining the elevated RUWE (1.27 → 1.38).</p>
+    <p class="why">Once Companion B's static scan-angle signature is removed, the 89-transit astrometric residuals drop from 96.7 μas to 32.3 μas (matching the 30.5 μas photon error), with zero residual acceleration (p = 0.28) and zero inner orbit (3σ dark-companion limit 6–13 M<sub>Jup</sub> from 1–5 AU). Because Companion B contributes only ~0.5% of the Gaia G light (~0.2% in BP), it cannot produce the 0.98% transit (&gt;13σ excluded). Outside B's wedge, ResidualImage reaches 5σ contrast of ΔG = 7.5–9.1 mag (0.15″–1.10″).</p>
+    <figure style="margin:14px 0"><img src="evidence/figures/09_gaia_dr4_companion_astro.png" alt="Gaia DR4 ResidualImage showing companion B at 0.403 arcsec, contrast curve, 1D-LSF astrometric fit and flat post-binary residuals" style="width:100%;border-radius:8px"></figure>
+    <div class="files"><span class="files-label">Files</span><a href="data/gaia_dr4_contrast_curve.csv">gaia_dr4_contrast_curve.csv</a><a href="evidence/figures/09_gaia_dr4_companion_astro.png">figure</a><a href="evidence/catalogues/gaia_dr4_results.json">gaia_dr4_results.json</a><a href="scripts/24_gaia_dr4_analysis.py">24_gaia_dr4_analysis.py</a></div>
+  </article>
+
+  <article class="card ev" id="gaia-dr4-phot">
+    <div class="ev-head"><span class="ev-id">E21</span><h3>Multi-band Gaia DR4 transits &amp; 11-year ephemeris</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Detected</span><a class="permalink" href="#gaia-dr4-phot">Copy link</a></div>
+    <p class="result">Gaia DR4 independently detects the transit in all three bands: G = 9,351 ± 314 ppm (29.8σ), blue BP = 11,626 ± 1,064 ppm (10.9σ), and red RP = 8,938 ± 1,074 ppm (8.3σ). Combining Gaia (2015–2019) with TESS (2023–2026) refines the period to P = 3.4815866 ± 0.0000011 d (±0.09 s).</p>
+    <p class="why">A planet transiting a cooler, redder bound companion (T<sub>eff</sub> ≤ 4800 K) would appear much shallower in blue BP than in red TESS/RP and is ruled out at &gt;4.8σ. Out-of-transit Gaia G flux also shows a clean −2,000 ppm step when scanning along Companion B's axis, independently confirming B's faint flux ratio.</p>
+    <figure style="margin:14px 0"><img src="evidence/figures/10_gaia_dr4_photometry.png" alt="Gaia DR4 BP, G and RP folded transits, G-band scan-angle flux step and 6-band chromaticity" style="width:100%;border-radius:8px"></figure>
+    <div class="files"><span class="files-label">Files</span><a href="evidence/figures/10_gaia_dr4_photometry.png">figure</a><a href="evidence/logs/24_gaia_dr4_analysis.txt">24_gaia_dr4_analysis.txt</a><a href="scripts/24_gaia_dr4_analysis.py">24_gaia_dr4_analysis.py</a></div>
+  </article>
+
+  <article class="card ev" id="gaia-dr4-fpp">
+    <div class="ev-head"><span class="ev-id">E22</span><h3>Revised false-positive probability</h3><span class="pill pill-good"><svg><use href="#i-check"/></svg>Below threshold (&lt;1.5%)</span><a class="permalink" href="#gaia-dr4-fpp">Copy link</a></div>
+    <p class="result">Adding the conservative Gaia DR4 ResidualImage contrast curve, Gaia DR4 epoch RV limit, Gaia DR4 BP chromaticity and TESS whole-orbit limits lowers the false-positive probability to median 0.0068 (mean 0.0093 ± 0.0030 SEM, NFPP = 0), crossing below the 0.015 statistical validation threshold.</p>
+    <p class="why">Standard TRICERATOPS with the conservative contrast curve alone gives median FPP = 0.0467 (down from 0.057). With the RV, phase-curve and BP terms included, primary eclipsing-binary scenarios drop to zero (PEB evidence multiplied by 3.4 × 10<sup>−49</sup>), total planet-on-target probability reaches 99.1% (TP = 0.853, PTP = 0.137), and remaining STP weight falls to 0.90%.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">TRICERATOPS 1.1.0 (own photometry, 6 × 10⁷ samples)</th><th scope="col" class="num">Transit only (E15)</th><th scope="col" class="num">DR4 contrast curve only</th><th scope="col" class="num">Full DR4 + phase limits</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Median FPP</th><td class="num">0.0570</td><td class="num">0.0467</td><td class="num"><strong>0.0068</strong></td></tr>
+        <tr><th scope="row">Mean FPP ± std</th><td class="num">0.057 ± 0.016</td><td class="num">0.045 ± 0.010</td><td class="num"><strong>0.0093 ± 0.0074</strong></td></tr>
+        <tr><th scope="row">Range over 6 runs</th><td class="num">0.034–0.084</td><td class="num">0.030–0.057</td><td class="num">0.0005–0.0197</td></tr>
+        <tr><th scope="row">Runs below 0.015</th><td class="num">0 of 6</td><td class="num">0 of 6</td><td class="num"><strong>4 of 6</strong></td></tr>
+        <tr><th scope="row">Planet on primary (TP + PTP + DTP)</th><td class="num">0.943</td><td class="num">0.955</td><td class="num"><strong>0.991</strong></td></tr>
+        <tr><th scope="row">Planet on bound companion (STP)</th><td class="num">0.017</td><td class="num">0.0126</td><td class="num"><strong>0.0090</strong></td></tr>
+        <tr><th scope="row">Eclipsing binary scenarios (PEB + SEB + EB)</th><td class="num">0.039</td><td class="num">0.0326</td><td class="num"><strong>0.0004</strong></td></tr>
+        <tr><th scope="row">Nearby-star probability (NFPP)</th><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      </tbody>
+    </table></div>
+    <div class="files"><span class="files-label">Files</span><a href="data/triceratops_runs.csv">triceratops_runs.csv</a><a href="data/triceratops_scenarios.csv">triceratops_scenarios.csv</a><a href="scripts/25_triceratops_dr4.py">25_triceratops_dr4.py</a><a href="evidence/logs/25_triceratops_dr4_cc.txt">25_…_cc.txt</a><a href="evidence/logs/25_triceratops_dr4_full.txt">25_…_full.txt</a><a href="evidence/catalogues/triceratops_probs_own1e7_dr4_full.csv">best-fit scenarios</a></div>
+  </article>
+</section>
+
+<!-- ============================================================ PARAMETERS -->
+<section class="block" id="parameters">
+  <h2>Parameters</h2>
+  <p class="section-intro">Two independent reductions were fitted with a circular orbit and the stellar density left free. The own-photometry column is preferred because the QLP pipeline light curves run about 10% shallow.</p>
+  <div class="card">
+    <h3>Candidate</h3>
+    <div id="table-params" style="margin-top:10px"></div>
+    <p class="caption">BTJD = BJD<sub>TDB</sub> − 2457000. Derived: orbital distance about 0.047 au; equilibrium temperature about 1420–1460 K for zero albedo. Radius assumes a stellar radius of 1.21 ± 0.06 R<sub>☉</sub>.</p>
+    <div class="files"><span class="files-label">Files</span><a href="data/parameters.csv">parameters.csv</a><a href="evidence/posteriors/">posterior samples</a><a href="scripts/06_fit.py">06_fit.py</a></div>
+  </div>
+  <div class="card">
+    <h3>Host star</h3>
+    <div class="table-wrap" style="margin-top:10px"><table>
+      <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Identifiers</th><td>TIC 219329329 · Gaia DR3 6507925182103208960 · 2MASS J22212387−5550147</td><td>TIC 8.2</td></tr>
+        <tr><th scope="row">Position (J2000)</th><td>RA 335.34958°, Dec −55.83744°</td><td>Gaia DR3</td></tr>
+        <tr><th scope="row">Brightness</th><td>T = 12.41, G = 12.79, V ≈ 12.9</td><td>TIC 8.2, Gaia DR3</td></tr>
+        <tr><th scope="row">Effective temperature</th><td>5920–6090 K</td><td>Gaia GSP-Phot, TIC 8.2</td></tr>
+        <tr><th scope="row">Radius</th><td>1.21 ± 0.06 R<sub>☉</sub></td><td>TIC 8.2 (Gaia FLAME: 1.23)</td></tr>
+        <tr><th scope="row">Mass</th><td>1.05–1.14 M<sub>☉</sub></td><td>Gaia FLAME, TIC 8.2</td></tr>
+        <tr><th scope="row">Distance</th><td>552 pc (parallax 1.811 ± 0.018 mas)</td><td>Gaia DR3</td></tr>
+        <tr><th scope="row">RUWE</th><td>1.27</td><td>Gaia DR3</td></tr>
+      </tbody>
+    </table></div>
+    <div class="files"><span class="files-label">Files</span><a href="evidence/catalogues/gaia_target.json">gaia_target.json</a><a href="evidence/catalogues/exofop_target.json">exofop_target.json</a></div>
+  </div>
+</section>
+
+<!-- ============================================================ OPEN ISSUES -->
+<section class="block" id="open-issues">
+  <h2>What is not settled</h2>
+  <div class="card">
+    <ul class="plain">
+      <li><strong>No direct planetary mass yet.</strong> Gaia DR4 epoch RVs (<a href="#gaia-dr4-rv">E19</a>) rule out all stars and brown dwarfs above 19.8 M<sub>Jup</sub> (3σ; 12.3 M<sub>Jup</sub> at 95%), leaving only a narrow 13–20 M<sub>Jup</sub> window and needing ground-based RVs for an exact mass.</li>
+      <li><strong>Extended TRICERATOPS procedure.</strong> Crossing the 1.5% FPP threshold (<a href="#gaia-dr4-fpp">E22</a>) relies on adding the Gaia DR4 RV, BP chromaticity and whole-orbit terms to TRICERATOPS (standard contrast-curve-only median FPP is 4.7%).</li>
+      <li><strong>Inner &lt;0.20″ near-twin companion.</strong> Although disfavoured by Gaia DR4 luminosity and log g, a near-equal-mass twin inside 0.20″ accounts for the remaining 0.9% STP weight.</li>
+      <li><strong>QLP small-aperture anomaly.</strong> One pipeline product gives a much shallower, sector-dependent depth (<a href="#reduction">E7</a>). Direct photometry does not reproduce it, but the cause was not confirmed.</li>
+      <li><strong>Sector 102 centroid.</strong> The offset there is 1.9σ (<a href="#centroid">E4</a>).</li>
+      <li><strong>Sector 1 has no data.</strong> In 2018 the star fell in the gap between two detectors, so the TESS baseline starts in 2023.</li>
+      <li><strong>Sector 105 time stamps.</strong> They use the detector-centre barycentric correction and can be off by up to 1.5 minutes.</li>
+      <li><strong>Catalogue search is partial.</strong> The all-catalogue VizieR query failed (<a href="#catalogues">E14</a>).</li>
+      <li><strong>Not peer reviewed.</strong> This is an independent analysis of public data.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="follow-up">
+    <h3>Follow-up that would settle it</h3>
+    <ol class="steps" style="margin-top:14px">
+      <li>Two or three spectra near the orbit's quarter phases. A brown dwarf or small star would show several km/s; a planet about 126 m/s per Jupiter mass.</li>
+      <li>High-resolution imaging (speckle or adaptive optics) to look for close companions. This would also lower the false-positive probability.</li>
+      <li>A ground-based transit in a second colour. The event is 1% deep and lasts 2.1 hours.</li>
+      <li>Registration as a community candidate (CTOI) on ExoFOP so follow-up groups can pick it up.</li>
+    </ol>
+    <h4>Next transits</h4>
+    <div id="table-next"></div>
+    <p class="caption">Mid-transit times from T<sub>0</sub> = BJD<sub>TDB</sub> 2461156.74624 ± 0.00039 and P = 3.481584 ± 0.000003 d. The UTC column ignores the light-travel correction and can be off by up to 8 minutes; use the BJD column for scheduling.</p>
+  </div>
+</section>
+
+<!-- ============================================================ FILES -->
+<section class="block" id="files">
+  <h2>Every file</h2>
+  <p class="section-intro">All data products, logs, figures and scripts behind this page. Every row is a direct link.</p>
+  <div class="card"><div id="table-files"></div></div>
+
+  <div class="card" id="sources">
+    <h3>Original data, not stored here</h3>
+    <p class="caption" style="margin:6px 0 12px">The pixel data are too large to host on this page. These links return exactly the files used.</p>
+    <div id="table-sources"></div>
+    <h4>Software</h4>
+    <p class="caption" style="margin-top:0"><a href="https://github.com/stevengiacalone/triceratops">TRICERATOPS</a> 1.1.0 · <a href="https://github.com/lightkurve/lightkurve">lightkurve</a> · <a href="https://www.astropy.org">astropy</a> and <a href="https://astroquery.readthedocs.io">astroquery</a> · <a href="https://github.com/lkreidberg/batman">batman</a> · <a href="https://github.com/dfm/emcee">emcee</a> · <a href="https://github.com/hippke/wotan">wotan</a></p>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This page uses data collected by the TESS mission, obtained from the MAST archive at the Space Telescope Science Institute, and data from the European Space Agency mission Gaia. Light curves from the TESS-SPOC and QLP pipelines were used alongside independent photometry. Ground-based photometry is from the All-Sky Automated Survey for Supernovae (ASAS-SN) Sky Patrol.</p>
+    <p>Independent analysis, prepared with AI assistance. Not peer reviewed. Generated 10 November 2026, updated 11 November 2026 and 7 December 2026 (Gaia DR4).</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/files.js"></script>
+<script src="assets/chart.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

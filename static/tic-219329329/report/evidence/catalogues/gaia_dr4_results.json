@@ -1,0 +1,144 @@
+{
+  "source_id": 6507925182103208960,
+  "host_dr4": {
+    "parallax_mas": 1.7816401732121996,
+    "parallax_err_mas": 0.009547754,
+    "distance_pc": 561.3,
+    "ruwe": 1.3764217,
+    "ipd_gof_harmonic_amplitude": 0.45986333,
+    "ipd_gof_harmonic_phase_deg": 7.939889,
+    "astro_scanangle_sig35": 13.240633,
+    "phot_g_corr_ipd": -0.599111,
+    "teff_flame_K": 6086.0,
+    "radius_flame_Rsun": 1.18,
+    "mass_flame_Msun": 1.104,
+    "age_flame_Gyr": 4.23,
+    "teff_gspspec_K": 5709.0,
+    "logg_gspspec": 4.28,
+    "mh_gspspec": -0.09
+  },
+  "rv": {
+    "n_epochs": 60,
+    "baseline_yr": 5.21,
+    "gamma_kms": -0.73,
+    "gamma_err_kms": 0.548,
+    "chi2": 63.93,
+    "dof": 59,
+    "p_const": 0.3076,
+    "rv_uwe": 1.041,
+    "K_kms": -0.553,
+    "K_err_kms": 0.947,
+    "slope_kms_yr": 0.135,
+    "slope_err_kms_yr": 0.33,
+    "K_1Mjup_ms": 124.8,
+    "K_95_kms": 1.53,
+    "M_95_Mjup": 12.3,
+    "K_997_kms": 2.45,
+    "M_997_Mjup": 19.8,
+    "K_3sig_cons_kms": 2.84,
+    "M_3sig_cons_Mjup": 23.0
+  },
+  "companion_b": {
+    "sep_mas": 402.7,
+    "pa_deg": 189.96,
+    "projected_au": 226.0,
+    "residual_image_peak_snr": 230.5,
+    "flux_ratio_residual_image": 0.00273,
+    "flux_ratio_lsf_astrometry": 0.00495,
+    "dG_lsf_mag": 5.76,
+    "pa_lsf_deg": 190.9,
+    "lsf_fwhm_mas": 128.2,
+    "chi2_6p": 1674.7,
+    "chi2_lsf": 944.0,
+    "chi2_odd": 909.55,
+    "transit_rms_before_uas": 96.7,
+    "transit_rms_after_uas": 32.3,
+    "median_transit_err_uas": 30.5,
+    "residual_accel_p": 0.277
+  },
+  "photometry": {
+    "BP": {
+      "n": 71,
+      "n_in": 7,
+      "depth_ppm": 11626.0,
+      "err_ppm": 1064.0,
+      "expected_ppm": 9236.0,
+      "ratio": 1.259,
+      "ratio_err": 0.115,
+      "sigma": 10.9
+    },
+    "G": {
+      "n": 96,
+      "n_in": 8,
+      "depth_ppm": 9351.0,
+      "err_ppm": 314.0,
+      "expected_ppm": 9584.0,
+      "ratio": 0.976,
+      "ratio_err": 0.033,
+      "sigma": 29.8
+    },
+    "RP": {
+      "n": 68,
+      "n_in": 6,
+      "depth_ppm": 8938.0,
+      "err_ppm": 1074.0,
+      "expected_ppm": 9908.0,
+      "ratio": 0.902,
+      "ratio_err": 0.108,
+      "sigma": 8.3
+    }
+  },
+  "ephemeris_11yr": {
+    "gaia_oc_min": -1.55,
+    "gaia_oc_err_min": 1.24,
+    "n_orbits_before_t0": 894,
+    "P_refined_d": 3.4815866,
+    "P_refined_err_d": 1.1e-06
+  },
+  "contrast_curve_raw_5sig": [
+    [
+      0.15,
+      7.8889833703205445
+    ],
+    [
+      0.2,
+      7.531293865358949
+    ],
+    [
+      0.25,
+      7.534857642292137
+    ],
+    [
+      0.3,
+      7.502474698054137
+    ],
+    [
+      0.4,
+      7.676711605975788
+    ],
+    [
+      0.5,
+      8.17018948981659
+    ],
+    [
+      0.6,
+      8.606531866118498
+    ],
+    [
+      0.75,
+      8.672880954658998
+    ],
+    [
+      0.9,
+      9.05587046554948
+    ],
+    [
+      1.1,
+      9.112103025174614
+    ],
+    [
+      1.3,
+      NaN
+    ]
+  ]
+}

@@ -11,7 +11,11 @@ exports.onCreateNode = ({ node, getNode, actions }) => {
       createFilePath({ node, getNode, basePath: `articles` })
     createNodeField({ node, name: `slug`, value: slug })
 
-    const words = (node.internal.content || ``).split(/\s+/).filter(Boolean).length
+    const words = (node.internal.content || ``)
+      .replace(/<details\b[^>]*>[\s\S]*?<\/details>/gi, "")
+      .replace(/<[^>]*>/g, " ")
+      .split(/\s+/)
+      .filter(Boolean).length
     const minutes = Math.max(1, Math.ceil(words / 230))
     createNodeField({ node, name: `readingTime`, value: `${minutes} min read` })
   }
