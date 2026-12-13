@@ -56,7 +56,7 @@
       <p style="margin:0 0 1.5rem"><a href="../">← The missing one percent · Article and film</a></p>
       <p class="kicker">TESS planet candidate · independent vetting · updated 7 December 2026 (Gaia DR4)</p>
       <h1>TIC 219329329.01</h1>
-      <p class="lede">The data suggest a Jupiter-size object crosses a Sun-like star 1,830 light-years away every 3.48 days. <strong>Gaia DR4 epoch radial velocities, epoch astrometry, 2D residual imaging and multi-band photometry now push the false-positive probability below 1.5% (median 0.68%) and cap the mass at &lt;12.3 M<sub>Jup</sub> (95%) / &lt;19.8 M<sub>Jup</sub> (3σ).</strong> These estimates come from my own analysis, which has not been peer reviewed. Ground-based RVs are still needed for a direct planetary mass measurement.</p>
+      <p class="lede">The data suggest a Jupiter-size object crosses a Sun-like star 1,830 light-years away every 3.48 days. <strong>Gaia DR4 epoch radial velocities, epoch astrometry, 2D residual imaging and multi-band photometry now push the false-positive probability below 1.5% (median 0.68%) and cap the mass at &lt;12.3 M<sub>Jup</sub> (95%) / &lt;19.8 M<sub>Jup</sub> (3σ).</strong> These estimates come from an independent analysis, which has not been peer reviewed. Ground-based RVs are still needed for a direct planetary mass measurement.</p>
       <span class="pill pill-good pill-lg"><svg><use href="#i-check"/></svg>Planet candidate · Modelled FPP 0.7% (Gaia DR4)</span>
     </div>
     <figure class="hero-art" style="margin:0">
@@ -109,7 +109,7 @@
         <tr><td><span class="mono">E19</span><a href="#gaia-dr4-rv">Gaia DR4 epoch RVs</a></td><td>60 visits over 5.2 yr: K = −0.55 ± 0.95 km/s → &lt;12.3 M<sub>Jup</sub> (95%), &lt;19.8 M<sub>Jup</sub> (3σ)</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Pass</span></td></tr>
         <tr><td><span class="mono">E20</span><a href="#gaia-dr4-astro">Gaia DR4 ResidualImage &amp; astrometry</a></td><td>Companion B resolved at 0.403″ (ΔG ≈ 5.8, 230σ) explains RUWE 1.38; residual RMS 32 μas</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>RUWE solved</span></td></tr>
         <tr><td><span class="mono">E21</span><a href="#gaia-dr4-phot">Gaia DR4 BP, G &amp; RP transits</a></td><td>Detected at 29.8σ (G), 10.9σ (blue BP) &amp; 8.3σ (red RP); 11-yr period 3.4815866 d</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Detected</span></td></tr>
-        <tr><td><span class="mono">E22</span><a href="#gaia-dr4-fpp">Revised FPP (Gaia DR4)</a></td><td>Median FPP 0.0068 (mean 0.0093, NFPP 0) with Gaia DR4 + phase-curve constraints</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Validated</span></td></tr>
+        <tr><td><span class="mono">E22</span><a href="#gaia-dr4-fpp">Revised FPP (Gaia DR4)</a></td><td>Median FPP 0.0068 (mean 0.0093, NFPP 0) with Gaia DR4 + phase-curve constraints</td><td><span class="pill pill-good"><svg><use href="#i-check"/></svg>Below threshold</span></td></tr>
       </tbody>
     </table>
     </div>
@@ -127,7 +127,7 @@
     <p class="result">51,810 brightness measurements from six sectors, stacked on the 3.4816-day period. The dip is 0.97% deep and lasts 2.09 ± 0.05 hours.</p>
     <p class="why">The fitted model is a planet-size body crossing near the edge of the star (impact parameter 0.87 ± 0.02), which is why the dip has sloping sides and a short flat bottom.</p>
     <div id="chart-transit"></div>
-    <p class="caption">Blue points are 10-minute averages with their uncertainties; grey dots are a sample of individual 200-second measurements. Photometry is my own 3×3 pixel aperture on the full-frame images.</p>
+    <p class="caption">Blue points are 10-minute averages with their uncertainties; grey dots are a sample of individual 200-second measurements. Photometry comes from a 3×3 pixel aperture on the full-frame images.</p>
     <div class="files"><span class="files-label">Files</span><a href="data/folded_transit_binned.csv">folded_transit_binned.csv</a><a href="data/transit_model.csv">transit_model.csv</a><a href="data/lightcurve_own_photometry.csv">lightcurve_own_photometry.csv</a><a href="scripts/14_apertures.py">14_apertures.py</a><a href="scripts/06_fit.py">06_fit.py</a><a href="evidence/logs/fit_free_own.txt">fit_free_own.txt</a><a href="evidence/figures/06_independent_photometry.png">figure</a></div>
   </article>
 
@@ -187,8 +187,8 @@
 
   <article class="card ev" id="reduction">
     <div class="ev-head"><span class="ev-id">E7</span><h3>Depth against reduction choices</h3><span class="pill pill-warn"><svg><use href="#i-warn"/></svg>One anomaly</span><a class="permalink" href="#reduction">Copy link</a></div>
-    <p class="result">Changing the detrending window from 0.5 to 3 days moves the depth by about 1%. The official TESS-SPOC light curve and my own photometry agree to within a few percent.</p>
-    <p class="why">The QLP pipeline's light curves run about 10% shallow, and its small-aperture product is far shallower and changes from sector to sector (3100–7200 ppm). My own 2×2 pixel photometry does not show this, so it is probably a normalisation effect in that product. This has not been confirmed.</p>
+    <p class="result">Changing the detrending window from 0.5 to 3 days moves the depth by about 1%. The official TESS-SPOC light curve and the independent photometry agree to within a few percent.</p>
+    <p class="why">The QLP pipeline's light curves run about 10% shallow, and its small-aperture product is far shallower and changes from sector to sector (3100–7200 ppm). Independent 2×2 pixel photometry does not show this, so it is probably a normalisation effect in that product. This has not been confirmed.</p>
     <div id="table-reduction"></div>
     <div class="files"><span class="files-label">Files</span><a href="data/depth_vs_reduction.csv">depth_vs_reduction.csv</a><a href="scripts/14_apertures.py">14_apertures.py</a><a href="evidence/logs/14_apertures.txt">14_apertures.txt</a></div>
   </article>
@@ -292,7 +292,7 @@
     <p class="why">A later calculation that also uses the rest of the orbit gives about 3–4% (<a href="#fpp-phase">E17</a>).</p>
     <h4>Scenario probabilities</h4>
     <div id="chart-scenarios"></div>
-    <p class="caption">Mean of six runs of 10 million samples each on my own photometry. The pipeline light curve gives the same ranking.</p>
+    <p class="caption">Mean of six runs of 10 million samples each on the independent photometry. The pipeline light curve gives the same ranking.</p>
     <h4>Run-to-run spread</h4>
     <div id="chart-fpp"></div>
     <p class="caption">Each dot is one run. Runs with 1 million samples scattered from 0.005 to 0.47 and were discarded as not converged; they are in the data file.</p>
