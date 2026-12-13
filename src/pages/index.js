@@ -16,7 +16,7 @@ const projects = [
   },
   {
     name: "TIC 219329329.01",
-    url: "/tic-219329329/",
+    url: "/the-missing-one-percent/",
     image: "/projects/transit.svg",
     alt: "TESS observations show a 0.97% dip in brightness lasting about two hours.",
     description:

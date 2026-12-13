@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1360" height="680" viewBox="0 0 576 288" role="img" aria-labelledby="title description">
   <title id="title">TIC 219329329.01 · TESS transit</title>
   <desc id="description">Starlight drops by about 0.97 percent over a two-hour transit. Blue dots sample individual TESS observations, white points show ten-minute averages, and the orange line traces the fitted transit.</desc>
-  <!-- Source: https://janis.wtf/tic-219329329/report/data/
+  <!-- Source: https://janis.wtf/the-missing-one-percent/report/data/
        lightcurve_own_photometry.csv sampled every third point within +/- 3.28 h
        folded at 4156.746243657293 BTJD with a 3.4815843673739346 day period.
        Averages: folded_transit_binned.csv. Fit: transit_model.csv. -->
