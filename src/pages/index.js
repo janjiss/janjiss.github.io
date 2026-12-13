@@ -12,8 +12,7 @@ const projects = [
     image: "/projects/skylane.webp",
     srcSet: "/projects/skylane-small.webp 680w, /projects/skylane.webp 1360w",
     alt: "A red flying car above the Daugava in the game’s opening scene",
-    description:
-      "It’s 2149 and you’re a delivery driver with a flying car. Race across Rīga in this browser game.",
+    description: "A browser game about making deliveries in a flying car over Rīga.",
   },
   {
     name: "TIC 219329329.01",
@@ -21,7 +20,7 @@ const projects = [
     image: "/projects/transit.svg",
     alt: "TESS observations show a 0.97% dip in brightness lasting about two hours.",
     description:
-      "A star dims every 3.48 days. I used TESS and Gaia data to test whether a Jupiter-sized planet could be the cause.",
+      "Every 3.48 days, this star gets a little dimmer. Could a planet be passing in front of it?",
   },
 ]
 
@@ -92,10 +91,7 @@ const IndexPage = ({ data }) => {
             {data.site.siteMetadata.author.name}
             <span aria-hidden="true" />
           </h1>
-          <p>
-            I’m a software engineer in Kuldīga, Latvia. I build apps, make games, and hunt for
-            exoplanets.
-          </p>
+          <p>{data.site.siteMetadata.description}</p>
         </div>
         <Kuldiga />
       </div>
