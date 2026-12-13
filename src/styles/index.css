@@ -44,11 +44,11 @@
   display: inline;
 }
 
-section + section {
+.site-main > section + section {
   margin-top: clamp(3rem, 5.2vw, 4.25rem);
 }
 
-section h2 {
+.site-main > section h2 {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -58,11 +58,11 @@ section h2 {
   letter-spacing: -0.03em;
 }
 
-section h2 svg {
+.site-main > section h2 svg {
   color: var(--accent);
 }
 
-section h2::after {
+.site-main > section h2::after {
   content: "";
   flex: 1;
   height: 1px;

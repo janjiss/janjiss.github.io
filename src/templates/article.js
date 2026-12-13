@@ -1,10 +1,12 @@
 import * as React from "react"
 import { graphql } from "gatsby"
 import Layout from "../components/layout"
+import TessEvidence from "../components/tess"
 import ReadingProgress from "../components/reading-progress"
 import "../styles/article.css"
 
-const ArticleTemplate = ({ data }) => {
+const ArticleTemplate = ({ data, pageContext }) => {
+  const { tess } = pageContext
   const post = data.markdownRemark
   const title = post.frontmatter.title
   const date = post.frontmatter.date
@@ -14,7 +16,7 @@ const ArticleTemplate = ({ data }) => {
   return (
     <Layout>
       <ReadingProgress />
-      <article className="article">
+      <article className={tess ? "article with-evidence" : "article"}>
         <header className="article-header">
           {title && <h1 className="article-title">{title}</h1>}
           <div className="article-meta">
@@ -30,6 +32,7 @@ const ArticleTemplate = ({ data }) => {
           </div>
         </header>
         <div className="article-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+        {tess && <TessEvidence {...tess} />}
         <footer className="article-footer">
           <a href="/#thoughts">← Back to Thoughts</a>
         </footer>

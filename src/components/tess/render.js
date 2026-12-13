@@ -1,31 +1,15 @@
-/* Builds every chart and table on the page from window.EVIDENCE (assets/data.js) and window.FILES (assets/files.js). */
-(function () {
-  "use strict";
-  var E = window.EVIDENCE, V = window.Viz, fmt = V.fmt;
-  var $ = function (id) { return document.getElementById(id); };
-  var pm = "±", minus = "−";
-  function safe(name, fn) { try { fn(); } catch (err) { if (window.console) console.error("section failed: " + name, err); } }
+import { createCharts } from "./charts"
+import E from "./observations.json"
 
-  /* ---------- theme toggle and permalinks */
-  safe("chrome", function () {
-    $("theme-toggle").addEventListener("click", function () {
-      var root = document.documentElement, cur = root.getAttribute("data-theme");
-      if (!cur) cur = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      var next = cur === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
-    });
-    var toast = $("toast"), timer;
-    Array.prototype.forEach.call(document.querySelectorAll(".permalink"), function (a) {
-      a.addEventListener("click", function () {
-        var url = location.href.split("#")[0] + a.getAttribute("href");
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () {
-          toast.textContent = "Link copied"; toast.classList.add("on"); clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove("on"); }, 1600);
-        }, function () {});
-      });
-    });
-  });
-  if (!E) return;
+// Only the plot and calculation containers are managed by this module.
+export function renderMeasurements(root) {
+  const V = createCharts()
+  const fmt = V.fmt
+  const $ = id => root.querySelector("#" + id)
+  const pm = "±", minus = "−"
+  function safe(name, fn) {
+    try { fn() } catch (error) { console.error("Could not display " + name, error) }
+  }
 
   /* ---------- E1 folded transit */
   safe("transit", function () {
@@ -198,7 +182,7 @@
     rows.sort(function (a, b) { return b.value - a.value; });
     V.bars($("chart-scenarios"), { rows: rows, max: 0.8, colors: { "Planet": "--s1", "False positive": "--s2" }, fmt: function (v) { return fmt(v * 100, v < 0.01 ? 2 : 1) + "%"; } });
 
-    var groups = [["mission1e7", "Pipeline light curve", "--s1", 1], ["own1e7", "Own photometry", "--s2", 2]];
+    var groups = [["mission1e7", "Pipeline light curve", "--s1", 1], ["own1e7", "Independent photometry", "--s2", 2]];
     V.xy($("chart-fpp"), {
       label: "False-positive probability of each run", height: 280, marginLeft: 54,
       x: { min: 0.4, max: 2.6, ticks: groups.map(function (g) { return { v: g[3], label: g[1] }; }) },
@@ -245,7 +229,7 @@
   safe("fpp-phase", function () {
     var T = E.triceratops; if (!T.own1e7_phase) return;
     var defs = [["mission1e7", "--s1", 1, 0], ["own1e7", "--s2", 1, 1], ["mission1e7_phase", "--s1", 2, 0], ["own1e7_phase", "--s2", 2, 1]];
-    var series = [["Pipeline light curve", "--s1", 0], ["Own photometry", "--s2", 1]].map(function (g) {
+    var series = [["Pipeline light curve", "--s1", 0], ["Independent photometry", "--s2", 1]].map(function (g) {
       var data = [];
       defs.forEach(function (d) {
         if (d[3] !== g[2]) return;
@@ -271,7 +255,7 @@
     var show = function (o, d) { var a = fmt(o.plus, d), b = fmt(o.minus, d); return fmt(o.median, d).replace(/,/g, "") + (a === b ? " " + pm + " " + a : " (+" + a + " / " + minus + b + ")"); };
     var rows = spec.map(function (s) { return [s[1], show(P.own[s[0]], s[2]), show(P.pipeline[s[0]], s[2])]; });
     rows.push(["Mid-transit depth (ppm)", "≈ 9,700", "≈ 8,700"]);
-    V.table($("table-params"), [{ label: "Parameter" }, { label: "Own photometry, 6 sectors", num: true }, { label: "Pipeline light curves, 5 sectors", num: true }], rows);
+    V.table($("table-params"), [{ label: "Parameter" }, { label: "Independent photometry, 6 sectors", num: true }, { label: "Pipeline light curves, 5 sectors", num: true }], rows);
   });
 
   /* ---------- next transits */
@@ -285,32 +269,8 @@
     V.table($("table-next"), [{ label: "Orbit number", num: true }, { label: "Mid-transit (BJD TDB)", num: true }, { label: "Approximate UTC", num: true }, { label: "Uncertainty (min)", num: true }], rows);
   });
 
-  /* ---------- files and sources */
-  safe("files", function () {
-    var F = window.FILES || [], host = $("table-files"), groups = [];
-    F.forEach(function (f) { if (groups.indexOf(f.group) < 0) groups.push(f.group); });
-    groups.forEach(function (g) {
-      V.html("h4", null, host, g);
-      V.table(host, [{ label: "File", get: function (f) { return { href: f.path, text: f.path }; } }, { label: "What it is", get: function (f) { return f.desc; } }, { label: "Size", num: true, get: function (f) { return f.size; } }],
-        F.filter(function (f) { return f.group === g; })).classList.add("files-table");
-    });
-    var mast = "https://mast.stsci.edu/api/v0.1/Download/file?uri=", cut = "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=335.349583800419&dec=-55.8374378147405&y=15&x=15&units=px&sector=";
-    var rows = E.mast.map(function (m) { return [{ href: mast + m.uri, text: m.product }, m.author + " " + (m.product.indexOf("_tp") > 0 ? "target pixel file" : "light curve") + ", " + m.mission.replace("TESS ", "").toLowerCase()]; });
-    [68, 95, 102, 103, 104, 105].forEach(function (s) { rows.push([{ href: cut + s, text: "TESScut 15×15 pixel cutout, sector " + s }, "Full-frame image cutout used for own photometry and difference images (zip, about 50 MB)"]); });
-    rows.push([{ href: "https://exofop.ipac.caltech.edu/tess/target.php?id=219329329", text: "ExoFOP-TESS: TIC 219329329" }, "Catalogue parameters and community follow-up status"]);
-    rows.push([{ href: "https://gea.esac.esa.int/archive/", text: "Gaia archive" }, "Source 6507925182103208960 and its neighbours (query in scripts/05_gaia.py)"]);
-    V.table($("table-sources"), [{ label: "Link" }, { label: "What it is" }], rows);
-  });
-
-  // Make wide tables reachable by keyboard when they need horizontal scrolling.
-  if (window.ResizeObserver) {
-    var tableObserver = new ResizeObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var wrap = entry.target;
-        if (wrap.scrollWidth > wrap.clientWidth) wrap.tabIndex = 0;
-        else wrap.removeAttribute("tabindex");
-      });
-    });
-    document.querySelectorAll(".table-wrap").forEach(function (wrap) { tableObserver.observe(wrap); });
+  return () => {
+    V.dispose()
+    root.querySelectorAll('[id^="chart-"], [id^="table-"]').forEach(el => el.replaceChildren())
   }
-})();
+}

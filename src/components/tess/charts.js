@@ -1,6 +1,6 @@
 /* Small dependency-free chart helpers. Colours come from CSS custom properties, so light and dark follow the page. */
-(function () {
-  "use strict";
+export function createCharts() {
+  const observers = []
   var NS = "http://www.w3.org/2000/svg";
 
   function svg(tag, attrs, parent) {
@@ -155,7 +155,18 @@
       el.onpointermove = show; el.onpointerdown = show; el.onpointerleave = hide;
     }
     draw();
-    if (window.ResizeObserver) { var last = 0; new ResizeObserver(function () { var w = Math.floor(frame.clientWidth); if (w !== last) { last = w; draw(); } }).observe(frame); }
+    if (window.ResizeObserver) {
+      let last = Math.floor(frame.clientWidth)
+      const observer = new ResizeObserver(() => {
+        const width = Math.floor(frame.clientWidth)
+        if (width !== last) {
+          last = width
+          draw()
+        }
+      })
+      observer.observe(frame)
+      observers.push(observer)
+    }
   }
 
   /* ------------------------------------------------------------------ horizontal bars */
@@ -217,5 +228,5 @@
     return t;
   }
 
-  window.Viz = { xy: xy, bars: bars, pixels: pixels, table: table, fmt: fmt, html: html };
-})();
+  return { xy, bars, pixels, table, fmt, html, dispose: () => observers.forEach(o => o.disconnect()) }
+}

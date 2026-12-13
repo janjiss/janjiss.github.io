@@ -2,6 +2,9 @@ const path = require(`path`)
 const fs = require(`fs`)
 const { createFilePath } = require(`gatsby-source-filesystem`)
 
+const tessPost = "/the-missing-one-percent/"
+const evidence = fs.readFileSync(path.resolve("src/components/tess/evidence.html"), "utf8")
+
 exports.onCreateNode = ({ node, getNode, actions }) => {
   const { createNodeField } = actions
 
@@ -11,8 +14,10 @@ exports.onCreateNode = ({ node, getNode, actions }) => {
       createFilePath({ node, getNode, basePath: `articles` })
     createNodeField({ node, name: `slug`, value: slug })
 
-    const words = (node.internal.content || ``)
+    const body = node.internal.content || ""
+    const words = (slug === tessPost ? body + "\n" + evidence : body)
       .replace(/<details\b[^>]*>[\s\S]*?<\/details>/gi, "")
+      .replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, "")
       .replace(/<[^>]*>/g, " ")
       .split(/\s+/)
       .filter(Boolean).length
@@ -55,6 +60,11 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
       component: articleTemplate,
       context: {
         id: node.id,
+        tess: node.fields.slug === tessPost ? {
+          evidence,
+          files: require("./src/components/tess/files.json"),
+          mast: require("./src/components/tess/observations.json").mast,
+        } : null,
       },
     })
   })
